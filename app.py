@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import torch
 from flask import Flask, render_template, redirect, url_for, send_from_directory
 from flask_wtf import FlaskForm
@@ -30,12 +31,25 @@ class UploadForm(FlaskForm):
     alpha = FloatField('Alpha', default=1.0)
     submit = SubmitField('Transfer Style')
 
+# Device configuration
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-encoder = VGGEncoder('vgg_normalised.pth').to(device)
-decoder = Decoder().to(device)
-decoder.load_state_dict(torch.load(r'E:\Ai\Neural_Style_Transfer-Project\experiment\adain_test_5epochs\decoder_5.pth'))
+#Project directoru
+BASE_DIR = Path(__file__).resolve().parent
 
+#Initialize VGG Encoder
+vgg_path = BASE_DIR / "vgg_normalised.pth"
+encoder = VGGEncoder(str(vgg_path)).to(device)
+
+#Initialize AdaIN decoder
+decoder = Decoder().to(device)
+
+#Load trained decoder checkpoint
+decoder_path = (BASE_DIR/ "experiment" / "adain_test_5epochs" / "decoder_5.pth")
+
+decoder.load_state_dict(torch.load(decoder_path, map_location=device))
+
+#Evaluation 
 encoder.eval()
 decoder.eval()
 
