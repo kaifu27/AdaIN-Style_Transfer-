@@ -41,47 +41,58 @@
     }
 
     /*Marquee tagline*/
-    .tagline{
+    .tagline-track {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        position: relative;
+        height: 75px;
+        overflow: hidden;
+    }
+    .header-section .tagline {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: max-content;
+        max-width: none;
+        white-space: nowrap;
         display: inline-flex;
         align-items: center;
-        gap: 0;
-        white-space: nowrap;
-        width:max-content;
+        gap: 8px;
         margin: 0;
-        border: none;
-        animation: desktopMarquee 12s ease-in-out infinite alternate; will-change: transform;
+        animation: desktopBounce 16s ease-in-out infinite alternate;
     }
     .tagline img{
         width: 55px;
         height: 55px;
         border-radius: 50%;
         object-fit: cover;
-        flex-shrink: 0;
-        margin-left: 0;
     }
 
 
     /*Desktop: Right to left, then left to right*/
-    @keyframes desktopMarquee{
+    @keyframes desktopBounce {
         0%{
-            transform: translateX(0);
+            transform: translate(calc((100vw - 100%) / 2), -50%);
         }
+        50% {
+           transform: translate(0, -50%);
+}
         100%{
-            transform: translateX(calc(100vw - 100%));
+            transform: translate(calc(100vw - 100%),-50%);
         }
     }
 
     /*Mobile: Continuous right-to-left movement */
     @media(max-width:768px){
-        .tagline{
-            animation: mobileMarquee 10s linear infinite;
+        .header-section .tagline{
+            animation: mobileScroll  12s linear infinite;
         }
-        @keyframes mobileMarquee{
-            0%{
-                transform: translateX(100vw);
+        @keyframes mobileScroll {
+            from{
+                transform: translate(100vw, -50%);
             }
-            100% {
-                transform: translateX(-100%);
+            to {
+                transform: translate(-100%, -50%);
             }
         }
         .tagline img{
@@ -89,10 +100,11 @@
             height: 40px;
         }
     }
-    /*Prevent animation vibration for motion-sensitive users*/
+    /*Accessibility*/
     @media (prefers-reduced-motion: reduce){
-        .tagline{
+        .header-section .tagline{
             animation: none;
+            left: 0;
             transform: none;
         }
     }
