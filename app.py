@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 import torch
-from flask import Flask, render_template, redirect, url_for, send_from_directory
+from flask import Flask, render_template, redirect, url_for, send_from_directory, request
 from flask_wtf import FlaskForm
 from flask_bootstrap import Bootstrap
 from werkzeug.utils import secure_filename
@@ -136,11 +136,12 @@ def index():
                 
             except Exception as e:
                 error = str(e)
-                
-    else:
+    
+    
+    elif request.method == "POST":
         if not content_filename:
             error ="Please upload content image"
-        if not style_filename:
+        elif not style_filename:
             error= "Please upload style image"
 
     return render_template('index.html', form=form, result_image=result_image, content_image=content_filename, style_image=style_filename, error=error)
@@ -159,3 +160,10 @@ def send_example(filename):
 if __name__=='__main__':
     from werkzeug.serving import run_simple
     run_simple('localhost', 5000, app, use_reloader=True, use_debugger=True)
+
+
+
+
+#Terminal run_command:
+#conda activate adain
+#python app.py
