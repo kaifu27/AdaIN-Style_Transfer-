@@ -39,6 +39,56 @@
         max-width: 600px;
         margin: 0 auto;
     }
+
+    /*Marquee tagline*/
+    .tagline{
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        white-space: nowrap;
+        width:max-content;
+        margin: 0;
+        border: none;
+        animation: marquee 15s linear infinite;
+    }
+    .tagline img{
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        object-fit: cover;
+        vertical-align: middle;
+    }
+
+    /*Continous left-to-right movement*/
+    @keyframes marquee{
+        0%{
+            transform: translateX(-100%);
+        }
+        100%{
+            transform: translateX(100vw);
+        }
+    }
+
+    /*Mobile adjustments*/
+    @media(max-width:768px){
+        .tagline{
+            animation-duration: 10s;
+            gap: 8px;
+        }
+        .tagline img{
+            width: 40px;
+            height: 40px;
+        }
+    }
+    /*Accessibility*/
+    @media (prefers-reduced-motion: reduce){
+        .tagline{
+            animation: none;
+            transform: none;
+        }
+    }
+
+
     .card {
         background: rgba(30, 41, 59, 0.6);
         backdrop-filter: blur(12px);
@@ -511,14 +561,27 @@
 <div class="header-section">
     <div class="container">
         <h1 class="display-4 fw-bold">STYLEFORGE AI</h1>
-        <p class="lead" style="border-right: 2px solid rgba(255,255,255,0.75); white-space: nowrap; overflow: hidden; width: 0; animation: typing 3.5s steps(40, end) forwards, blink-caret .75s step-end infinite; margin: 0 auto; display: inline-block; text-align: left;">
+
+
+        <!-- <p class="lead" style="border-right: 2px solid rgba(255,255,255,0.75); white-space: nowrap; overflow: hidden; width: 0; animation: typing 3.5s steps(40, end) forwards, blink-caret .75s step-end infinite; margin: 0 auto; display: inline-block; text-align: left;">
             Redefine Reality with AI-Powered Artistry By 
             <img src="{{ url_for('static', filename='images/Kaif_Profile_picture.jpg') }}"
             alt="NeuralArt Icon"
             width="55"
             height="55"
             style="vertical-align: middle; border-radius: 50%;">
+        </p> -->
+
+        <p class="lead tagline">
+            Redefine Reality with AI-Powered Artistry By 
+            <img src="{{ url_for('static', filename='images/Kaif.jpg')}}"
+            alt="NeuralArt Icon"
+            width="55"
+            height="55">            
         </p>
+
+
+
     </div>
 </div>
 
